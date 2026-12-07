@@ -1,0 +1,222 @@
+﻿<!DOCTYPE HTML>
+<!--
+	Hyperspace by HTML5 UP
+	html5up.net | @ajlkn
+	Free for personal and commercial use under the CCA 3.0 license (html5up.net/license)
+-->
+<html>
+<head>
+	<title>Christmas 2026 🎄</title>
+	<link rel="icon" type="image/x-icon" href="images/icon02.ico">
+	<meta charset="utf-8" />
+	<meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no" />
+	<link rel="stylesheet" href="assets/css/main.css" />
+	<noscript><link rel="stylesheet" href="assets/css/noscript.css" /></noscript>
+	<script>
+		var familyImages = []
+		familyImages[0] = ["images/christmas2026/family01.jpg", "The Carstens Family at an AirBnB in Newport Beach"]
+		familyImages[1] = ["images/christmas2026/family02.jpg", "Visalia Turkey Trot 2026"]
+		familyImages[2] = ["images/christmas2026/family03.jpg", "Thanksgiving 2026 - plus Sadie!"]
+		familyImages[3] = ["images/christmas2026/family04.jpg", "Thanksgiving 2026 - selfie edition"]
+
+		var familyIndex = 0
+
+		var aptImages = []
+        aptImages[0] = ["images/christmas2026/apt01.jpg", "Reflections of the Oracle campus"]
+        aptImages[1] = ["images/christmas2026/apt02.jpg", "A pedestrian bridge over a creek, connecting a baseball field"]
+        aptImages[2] = ["images/christmas2026/apt03.jpg", "Volkswagen Group research center reflected over O'Neil slough"]
+        aptImages[3] = ["images/christmas2026/apt04.jpg", "Seal slough at night, with Hillsdale Blvd visible in the distance"]
+        aptImages[4] = ["images/christmas2026/apt05.jpg", "Cat being beautiful at high tide"]
+        aptImages[5] = ["images/christmas2026/apt06.jpg", "Cormorants sunning their wings while a Great Blue Heron supervises"]
+        aptImages[6] = ["images/christmas2026/apt07.jpg", "Powerlines and a slough next to our local segment of the Bay Trail"]
+        aptImages[7] = ["images/christmas2026/apt08.jpg", "The sun sets on a beautiful high tide"]
+        aptImages[8] = ["images/christmas2026/apt09.jpg", "A winding creek of the west O'Neil Slough, and one of the first views we ever saw of this apartment complex"]
+        aptImages[9] = ["images/christmas2026/apt10.jpg", "Cat and I riding our bikes next to Seal Slough"]
+        aptImages[10] = ["images/christmas2026/apt11.jpg", "Great Blue Heron being great and blue"]
+        aptImages[11] = ["images/christmas2026/apt12.jpg", "Bird tracks frozen in concrete"]
+        aptImages[12] = ["images/christmas2026/apt13.jpg", "A sago palm on our balcony with a trio of ducks in the pond in front of our apartment"]
+		aptImages[13] = ["images/christmas2026/apt14.jpg", "The ducks go marching one by one...."]
+
+		var aptIndex = 0
+        
+		function familyClicked(direction = 0) {
+			familyIndex += direction;
+			var image = document.getElementById("familyImage");
+			var i = familyIndex % familyImages.length
+
+			image.src = familyImages[i][0]
+            var descr = `${familyImages[i][1]} - ${i + 1}/${familyImages.length}`
+            image.alt = descr
+			document.getElementById("familyDescription").textContent = descr
+		}
+
+		function aptClicked(direction) {
+			aptIndex += direction;
+			if (aptIndex < 0)
+				aptIndex = aptImages.length - 1
+            var image = document.getElementById("aptImage");
+			var i = aptIndex % aptImages.length
+			console.log("Tried to set i to", i, " apt index: ", aptIndex)
+
+            image.src = aptImages[i][0]
+            var descr = `${aptImages[i][1]} - ${i + 1}/${aptImages.length}`
+            image.alt = descr
+            document.getElementById("aptDescription").textContent = descr
+
+		}
+
+
+		window.onload = () => {
+			//familyClicked(0)
+			aptClicked(0)
+		}
+		
+
+	</script>
+</head>
+	<body class="is-preload">
+
+		<!-- Header -->
+		<header id="header">
+            <p>
+                <h1 class="title">
+                    Blogosphere
+					<img src="images/globe.gif" 
+						 style="width: 10%; margin-left: 2%; vertical-align: middle; }" />
+
+                </h1>
+                
+            </p>
+			<nav>
+				<ul>
+					<li><a href="index.html" class="active">Home</a></li>
+					<li><a href="portfolio.html">Portfolio</a></li>
+					<li><a href="arcade.html">Arcade</a></li>
+				</ul>
+			</nav>
+		</header>
+
+		<!-- Wrapper -->
+		<div id="wrapper">
+
+			<!-- Main -->
+			<section id="main" class="wrapper style1" style="color:#c3c7c4">
+                <div class="inner">
+                    <h1 class="major">
+                        🎄 Christmas Card 2026 🎄
+                        <p style="font-size:small; color:#c3c7c4">
+                            <i>
+                                <br />
+                                Holidays 2026 - ????? words
+                            </i>
+                        </p>
+                        <p style="font-size:large; color:white">
+                            Thank you for trying out this new format! I wanted to do this last year, but ran out of time (and they already went out late enough).
+                            A digital Christmas card will allow me to reach more people, and also get you pictures in their full resolution!
+                            Thank you for being in our lives for another year, and may there be many joy-filled years to come <3
+							<br />
+							&nbsp;&nbsp;&nbsp;&nbsp;
+								- Dane, Cat, Toby, & Oz
+
+                        </p>
+
+                    </h1>
+                    <div style="color:white">
+                        <h1><u>One Year In!</u></h1>
+                        <p>
+                            We moved up from Irvine a little over a year ago, and it's been a heck of a whirlwind.
+                            We're <i>finally</i> starting to feel remotely settled or like this is <b>HOME</b>. But it is.
+                            This is our new home, and we love the life we've found for ourselves!
+                            Work is going well (more specifics later),
+                            we're slowly but surely growing our social life,
+                            and the area around our apartment is absolutely GORGEOUS!!
+                            We truly feel so blessed to live where we do.
+                            We love waking up every morning with ducks and birds, visible through the kitchen window to the pond outside.
+                        </p>
+                        <div>
+                            <img class="image centerLarge" id="aptImage"
+                                 alt="Alt01"
+                                 src="images/christmas2026/family01.jpg" loading="lazy" />
+                        </div>
+
+                        <i id="aptDescription" style="display: grid; place-items:center">
+                            The Carstens Family at an AirBnB in Newport Beach
+                        </i>
+                        <div style="display: grid; place-items:center; padding-top:1em">
+                            <ul class="actions">
+                                <li><button class="button primary" onclick="aptClicked(-1)">< Previous</button></li>
+                                <li><button class="button primary" onclick="aptClicked(+1)">Next ></button></li>
+                            </ul>
+                            <video autoplay muted loop width="75%" loading="lazy">
+                                <source src="images/christmas2026/bike_muted.webm"/>
+                        </div>
+                        
+
+</div>
+                    <!--
+    <div>
+        <h1><u>FAMILY TEST SECTION</u></h1>
+        <img class="image centerLarge" id="familyImage"
+             alt="Alt01"
+             src="images/christmas2026/family01.jpg" loading="lazy" />
+
+        <i id="familyDescription" style="display: grid; place-items:center">
+            The Carstens Family at an AirBnB in Newport Beach
+        </i>
+        <div style="display: grid; place-items:center; padding-top:1em">
+            <ul class="actions">
+                <li><button class="button primary" onclick="familyClicked(-1)">< Previous</button></li>
+                <li><button class="button primary" onclick="familyClicked(+1)">Next ></button></li>
+            </ul>
+        </div>
+
+        <p>
+            Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.
+            t enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.
+            Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur.
+            Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.
+        </p>
+        <p>
+            Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.
+            t enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.
+            Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur.
+            Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.
+        </p>
+        <p>
+            Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.
+            t enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.
+            Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur.
+            Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.
+        </p>
+
+    </div>-->
+                </div>
+				
+			</section>
+			
+		</div>
+
+		<!-- Footer -->
+		<footer id="footer" class="wrapper alt">
+			<div class="inner">
+				<ul class="menu">
+					<li>&copy; Dane Carstens, 2022. All rights reserved.</li>
+					<li>
+						Design: <a href="https://html5up.net/hyperspace">Hyperspace</a> by
+						<a href="http://html5up.net">HTML5 UP</a>
+					</li>
+				</ul>
+			</div>
+		</footer>
+
+		<!-- Scripts -->
+		<script src="assets/js/jquery.min.js"></script>
+		<script src="assets/js/jquery.scrollex.min.js"></script>
+		<script src="assets/js/jquery.scrolly.min.js"></script>
+		<script src="assets/js/browser.min.js"></script>
+		<script src="assets/js/breakpoints.min.js"></script>
+		<script src="assets/js/util.js"></script>
+		<script src="assets/js/main.js"></script>
+
+	</body>
+</html>
