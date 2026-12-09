@@ -37,7 +37,35 @@
         aptImages[12] = ["images/christmas2026/apt13.jpg", "A sago palm on our balcony with a trio of ducks in the pond in front of our apartment"]
 		aptImages[13] = ["images/christmas2026/apt14.jpg", "The ducks go marching one by one...."]
 
-		var aptIndex = 0
+        var aptIndex = 0
+
+
+        var cuteCatIndex = 0
+        var cuteCatImages = []
+        cuteCatImages.push(["images/christmas2026/cats/cat_cute01.jpg", "Sleepy Oz takes a nap on a couch"])
+        cuteCatImages.push(["images/christmas2026/cats/cat_cute02.jpg", "Oz *HAS* to be on both his humans"])
+        cuteCatImages.push(["images/christmas2026/cats/cat_cute (3).jpg", "TOBY :)"])
+        cuteCatImages.push(["images/christmas2026/cats/cat_cute (4).jpg", "Both boys posing for the camera on the couch"])
+        cuteCatImages.push(["images/christmas2026/cats/cat_cute (5).jpg", "An incorrect example of vector addition, as they are not tip to tail"])
+        cuteCatImages.push(["images/christmas2026/cats/cat_cute (6).jpg", "Sous chef Oz gives a side eye as I interrupt his nap"])
+        cuteCatImages.push(["images/christmas2026/cats/cat_cute (7).jpg", "Oz pays the bills at his 9-5 corporate job, providing for his family"])
+        cuteCatImages.push(["images/christmas2026/cats/cat_cute (8).jpg", "Ball of child"])
+        cuteCatImages.push(["images/christmas2026/cats/cat_cute (9).jpg", "Oz looks upward with pure innocence"])
+        cuteCatImages.push(["images/christmas2026/cats/cat_cute (10).jpg", "The most cat shaped Oz that has ever existed"])
+        cuteCatImages.push(["images/christmas2026/cats/cat_cute (11).jpg", "Oz hides his face in his paws to take a nap"])
+        cuteCatImages.push(["images/christmas2026/cats/cat_cute (12).jpg", "Toby slumbers, looking like a lil teddy bear :)"])
+        cuteCatImages.push(["images/christmas2026/cats/cat_cute (13).jpg", "The boys reluctantly share a box"])
+        cuteCatImages.push(["images/christmas2026/cats/cat_cute (14).jpg", "Toby slumbers in his Toby chair"])
+        cuteCatImages.push(["images/christmas2026/cats/cat_cute (15).jpg", "Tucked in boys on a cold winter night"])
+        cuteCatImages.push(["images/christmas2026/cats/cat_cute (16).jpg", "Toby loves our suitcases"])
+        cuteCatImages.push(["images/christmas2026/cats/cat_cute (17).jpg", "Legs make a very very good Oz pillow"])
+        cuteCatImages.push(["images/christmas2026/cats/cat_cute (18).jpg", "Oz shows his tummy while Toby suns"])
+        cuteCatImages.push(["images/christmas2026/cats/cat_cute (19).jpg", "\"If I can't see you, you can't see me\""])
+        cuteCatImages.push(["images/christmas2026/cats/cat_cute (20).jpg", "Toby relaxes after winning his latest round"])
+        cuteCatImages.push(["images/christmas2026/cats/cat_cute (21).jpg", "Oz is ZONKED out on his heated pad, showing his entire tummy"])
+
+
+
         
 		function familyClicked(direction = 0) {
 			familyIndex += direction;
@@ -56,19 +84,30 @@
 				aptIndex = aptImages.length - 1
             var image = document.getElementById("aptImage");
 			var i = aptIndex % aptImages.length
-			console.log("Tried to set i to", i, " apt index: ", aptIndex)
 
             image.src = aptImages[i][0]
             var descr = `${aptImages[i][1]} - ${i + 1}/${aptImages.length}`
             image.alt = descr
             document.getElementById("aptDescription").textContent = descr
+        }
 
-		}
+        function cuteCatClicked(direction) {
+            cuteCatIndex += direction;
+            if (cuteCatIndex < 0)
+                cuteCatIndex = cuteCatImages.length - 1
+            var image = document.getElementById("cuteCatImage");
+            var i = cuteCatIndex % cuteCatImages.length
+            image.src = cuteCatImages[i][0]
+            var descr = `${cuteCatImages[i][1]} - ${i + 1}/${cuteCatImages.length}`
+            image.alt = descr
+            document.getElementById("cuteCatDescription").textContent = descr
+        }
 
 
 		window.onload = () => {
 			//familyClicked(0)
-			aptClicked(0)
+            aptClicked(0)
+            cuteCatClicked(0)
 		}
 		
 
@@ -122,37 +161,67 @@
 
                     </h1>
                     <div style="color:white">
-                        <h1><u>One Year In!</u></h1>
-                        <p>
-                            We moved up from Irvine a little over a year ago, and it's been a heck of a whirlwind.
-                            We're <i>finally</i> starting to feel remotely settled or like this is <b>HOME</b>. But it is.
-                            This is our new home, and we love the life we've found for ourselves!
-                            Work is going well (more specifics later),
-                            we're slowly but surely growing our social life,
-                            and the area around our apartment is absolutely GORGEOUS!!
-                            We truly feel so blessed to live where we do.
-                            We love waking up every morning with ducks and birds, visible through the kitchen window to the pond outside.
-                        </p>
                         <div>
-                            <img class="image centerLarge" id="aptImage"
-                                 alt="Alt01"
-                                 src="images/christmas2026/family01.jpg" loading="lazy" />
+                            <h1><u>One Year In!</u></h1>
+                            <p>
+                                &nbsp;&nbsp;&nbsp;&nbsp;
+                                We moved up from Irvine a little over a year ago, and it's been a heck of a whirlwind.
+                                We're <i>finally</i> starting to feel remotely settled or like this is <b>HOME</b>. But it is.
+                                This is our new home, and we love the life we've found for ourselves!
+                                Work is going well (more specifics later),
+                                we're slowly but surely growing our social life,
+                                and the area around our apartment is absolutely GORGEOUS!!
+                                We truly feel so blessed to live where we do.
+                                We love waking up every morning with ducks and birds, visible through the kitchen window to the pond outside.
+                            </p>
+                            <div>
+                                <img class="image centerLarge" id="aptImage"
+                                     alt="Loading...."
+                                     src="" loading="lazy" />
+                            </div>
+
+                            <i id="aptDescription" style="display: grid; place-items:center">
+                                Loading....
+                            </i>
+                            <div style="display: grid; place-items:center; padding-top:1em">
+                                <ul class="actions">
+                                    <li><button class="button primary" onclick="aptClicked(-1)">< Previous</button></li>
+                                    <li><button class="button primary" onclick="aptClicked(+1)">Next ></button></li>
+                                </ul>
+                                <video autoplay muted loop width="75%" loading="lazy">
+                                    <source src="images/christmas2026/bike_muted.webm" />
+                            </div>
                         </div>
 
-                        <i id="aptDescription" style="display: grid; place-items:center">
-                            The Carstens Family at an AirBnB in Newport Beach
-                        </i>
-                        <div style="display: grid; place-items:center; padding-top:1em">
-                            <ul class="actions">
-                                <li><button class="button primary" onclick="aptClicked(-1)">< Previous</button></li>
-                                <li><button class="button primary" onclick="aptClicked(+1)">Next ></button></li>
-                            </ul>
-                            <video autoplay muted loop width="75%" loading="lazy">
-                                <source src="images/christmas2026/bike_muted.webm"/>
-                        </div>
-                        
+                        <p><br /</p>
+                        <div>
+                            <h1><u>Kitty Tax!</u></h1>
+                            <p>
+                                &nbsp;&nbsp;&nbsp;&nbsp;
+                                The boys have settled into their new home extremely well (even if the move itself was painful for all concerned)
 
-</div>
+
+                            </p>
+                            <div>
+                                <img class="image centerLarge" id="cuteCatImage"
+                                     alt="Loading...."
+                                     src="" loading="lazy" />
+                            </div>
+
+                            <i id="cuteCatDescription" style="display: grid; place-items:center">
+                                Loading....
+                            </i>
+                            <div style="display: grid; place-items:center; padding-top:1em">
+                                <ul class="actions">
+                                    <li><button class="button primary" onclick="cuteCatClicked(-1)">< Previous</button></li>
+                                    <li><button class="button primary" onclick="cuteCatClicked(+1)">Next ></button></li>
+                                </ul>
+                               
+                            </div>
+                        </div>
+
+
+                    </div>
                     <!--
     <div>
         <h1><u>FAMILY TEST SECTION</u></h1>
