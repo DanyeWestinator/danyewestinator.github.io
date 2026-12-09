@@ -65,6 +65,28 @@
         cuteCatImages.push(["images/christmas2026/cats/cat_cute (21).jpg", "Oz is ZONKED out on his heated pad, showing his entire tummy"])
 
 
+        var scrungleIndex = 0;
+        var scrungleImages = [
+            ["images/christmas2026/scrungles/scrungle (12).jpg", "The most scrungly Toby possible"],
+            ["images/christmas2026/scrungles/scrungle (2).jpg", "Oh no! Oz has perished! There is roadkill on our floor!"],
+            ["images/christmas2026/scrungles/scrungle (1).jpg", "Toby keeps on eye on things"],
+
+            ["images/christmas2026/scrungles/scrungle (3).jpg", "\"Hmmmm, what do I want for dinner\" - Toby"],
+            ["images/christmas2026/scrungles/scrungle (4).jpg", "Toby is a box boy"],
+            ["images/christmas2026/scrungles/scrungle (5).jpg", "Oz on his back being an absolute creature"],
+            ["images/christmas2026/scrungles/scrungle (6).jpg", "Teefies and tummy on FULL display from Ozzy"],
+            ["images/christmas2026/scrungles/scrungle (7).jpg", "Toby hides in a bag"],
+            ["images/christmas2026/scrungles/scrungle (8).jpg", "Toby peeks at us from inside his carrying crate"],
+            ["images/christmas2026/scrungles/scrungle (9).jpg", "Oz turns his limbs into a pretzel"],
+            ["images/christmas2026/scrungles/scrungle (10).jpg", "More tummy + teeth as Oz naps on his heating pad"],
+            ["images/christmas2026/scrungles/scrungle (11).jpg", "Toby at the salon (our bedroom)"],
+            ["images/christmas2026/scrungles/scrungle (13).jpg", "*Ozzy attack!!*"],
+            ["images/christmas2026/scrungles/scrungle (14).jpg", "Oz \"helps\" Cat draw! :)"],
+            ["images/christmas2026/scrungles/scrungle (15).jpg", "Toby has one of the shapes of all time"],
+            ["images/christmas2026/scrungles/scrungle (16).jpg", "Toby eyes peer out from a box. Box Boy!!!"],
+            ["images/christmas2026/scrungles/scrungle (17).jpg", "\"Hey humans. Lemme in\""],
+        ]
+
 
         
 		function familyClicked(direction = 0) {
@@ -102,12 +124,24 @@
             image.alt = descr
             document.getElementById("cuteCatDescription").textContent = descr
         }
+        function scrungleClicked(direction) {
+            scrungleIndex += direction;
+            if (scrungleIndex < 0)
+                scrungleIndex = scrungleImages.length - 1
+            var image = document.getElementById("scrungleImage");
+            var i = scrungleIndex % scrungleImages.length
+            image.src = scrungleImages[i][0]
+            var descr = `${scrungleImages[i][1]} - ${i + 1}/${scrungleImages.length}`
+            image.alt = descr
+            document.getElementById("scrungleDescription").textContent = descr
+        }
 
 
 		window.onload = () => {
 			//familyClicked(0)
             aptClicked(0)
             cuteCatClicked(0)
+            scrungleClicked(0)
 		}
 		
 
@@ -216,8 +250,26 @@
                                     <li><button class="button primary" onclick="cuteCatClicked(-1)">< Previous</button></li>
                                     <li><button class="button primary" onclick="cuteCatClicked(+1)">Next ></button></li>
                                 </ul>
-                               
+
                             </div>
+                            <p></p>
+                            <div>
+                                <img class="image centerLarge" id="scrungleImage"
+                                     alt="Loading...."
+                                     src="" loading="lazy" />
+                            </div>
+
+                            <i id="scrungleDescription" style="display: grid; place-items:center">
+                                Loading....
+                            </i>
+                            <div style="display: grid; place-items:center; padding-top:1em">
+                                <ul class="actions">
+                                    <li><button class="button primary" onclick="scrungleClicked(-1)">< Previous</button></li>
+                                    <li><button class="button primary" onclick="scrungleClicked(+1)">Next ></button></li>
+                                </ul>
+
+                            </div>
+
                         </div>
 
 
