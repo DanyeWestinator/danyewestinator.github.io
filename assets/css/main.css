@@ -23,6 +23,11 @@
 	font-style: italic;
 }
 
+.emojiFlipped {
+	transform: scaleX(-1);
+	display: inline-block;
+}
+
 /*
 	Hyperspace by HTML5 UP
 	html5up.net | @ajlkn
