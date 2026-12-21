@@ -35,7 +35,7 @@
         aptImages[7] = ["images/christmas2026/apt08.jpg", "The sun sets on a beautiful high tide"]
         aptImages[8] = ["images/christmas2026/apt09.jpg", "A winding creek of the west O'Neil Slough, and one of the first views we ever saw of this apartment complex"]
         aptImages[9] = ["images/christmas2026/apt10.jpg", "Cat and I riding our bikes next to Seal Slough"]
-        aptImages[10] = ["images/christmas2026/apt11.jpg", "Great Blue Heron being great and blue"]
+        aptImages[10] = ["images/christmas2026/apt11.jpg", "Great Blue Heron being great and blue (and a heron)"]
         aptImages[11] = ["images/christmas2026/apt12.jpg", "Bird tracks frozen in concrete"]
         aptImages[12] = ["images/christmas2026/apt13.jpg", "A sago palm on our balcony with a trio of ducks in the pond in front of our apartment"]
         aptImages[13] = ["images/christmas2026/apt14.jpg", "The ducks go marching one by one...."]
@@ -109,10 +109,13 @@
             ["images/christmas2026/trivia/trivia (2).jpg",
                 "The C3 trivia regulars posing after our second consecutive second place. We have yet to get first. Left to right: Dane, Meera, Alfred, Cat"],
             ["images/christmas2026/trivia/trivia (1).jpg", "\"Sheep with an Afro\" - Cat Bennett. Medium: pen on paper, 2026.\n (one of our team names)"],
+            ["images/christmas2026/trivia/trivia (6).jpg", "Team Damp Hands"],
+
             
             ["images/christmas2026/trivia/trivia (3).jpg", "Cat and I taking a selfie @ Alhambra. A cover band is absolutely SHREDDING Mr. Brightside in the background."],
             ["images/christmas2026/trivia/trivia (4).jpg", "A round of shots with our trivia friends / rivals, the Redwood City Curling Club"],
             ["images/christmas2026/trivia/trivia (5).jpg", "Two friendly pups say hello in between bar stools"],
+            ["images/christmas2026/trivia/trivia (7).jpg", "My usual: Dirty Shirley (well vodka) + Cat's usual: passionfruit martini. Team Big Yawnz"],
         ]
         anniversaryIndex = 0
         anniversaryImages = [
@@ -127,7 +130,7 @@
             ["images/christmas2026/anniversary/steam-2.gif", "<a href='https://en.wikipedia.org/wiki/Dixiana_(steam_locomotive)'>Dixiana</a>, the 1912 locomotive that is the workhorse for Roaring Camp & Big Trees"],
             ["images/christmas2026/anniversary/anniversary (15).jpg", "Front view of Dixiana, ft. a curious tourist checking out her wheels"],
             ["images/christmas2026/anniversary/anniversary (9).jpg", "A smiling pic of the two of us aboard Dixiana"],
-            ["images/christmas2026/anniversary/anniversary (10).jpg", "The burned remains of an old trestle section of track, <a href='images/christmas2026/anniversary/arson.pdf'>destroyed by arson in 1976</a>"],
+            ["images/christmas2026/anniversary/anniversary (10).jpg", "The burned remains of an old trestle section of track, <a href='images/christmas2026/anniversary/arson_article.pdf'>destroyed by arson in 1976</a>"],
             ["images/christmas2026/anniversary/anniversary (11).jpg", "Cat looks beautiful while laughing. Ignore the burned wreckage behind her"],
             ["images/christmas2026/anniversary/anniversary (12).jpg", "A view upwards from the middle of a circular grove of redwoods"],
             ["images/christmas2026/anniversary/anniversary (13).jpg", "Cat makes a goofy face hiding inside part of the base of a redwood"],
@@ -194,13 +197,15 @@
         var friendshipImages = [
             ["images/christmas2026/friendship/fwiendship (6).jpg", 
             "Our friends drove up from Irvine for Labor Day 2026, and we got to hang out and explore the city together!! It was such a fun triple date with people we missed seeing a LOT. Left to right Chris && Tim, and Rae && Morgan"],
+            ["images/christmas2026/friendship/fwiendship (1).jpg", "Us in downtown San Francisco"],
 
             ["images/christmas2026/friendship/fwiendship (1).gif", "Tim donning and doffing his sunglasses. I love my goofy friends <3"],
-            ["images/christmas2026/friendship/fwiendship (2).jpg", "Board game nite @ Rae & Morgan's apartment"],
+            ["images/christmas2026/friendship/fwiendship (7).jpg", "Board game nite @ Rae & Morgan's apartment!! 1: Maxine, 2: Eli, 3: Morgan, 4: Rae, 5: Chris, 6: Quinn, 7: David"],
+            ["images/christmas2026/friendship/fwiendship (2).jpg", "Second selfie later while playing the Mountains of Madness"],
             ["images/christmas2026/friendship/fwiendship (3).jpg", "Trying our best to get comfortable on the anti-homeless bench, featuring Alfred"],
-            ["images/christmas2026/friendship/fwiendship (4).jpg", "Well that escalated....well not particularly quickly but it was an escalator"],
+            ["images/christmas2026/friendship/fwiendship (4).jpg", "Well that escalated....not particularly quickly but it was an escalator"],
             ["images/christmas2026/friendship/fwiendship (5).jpg", "It was great getting to show off the high tide in the slough to our friends!"],
-            ["images/christmas2026/friendship/fwiendship (1).jpg", "Us in downtown San Francisco"],
+            ["images/christmas2026/friendship/fwiendship (8).jpg", "Star Trek D&D night!! 1: Morgan, 2: Rae, 3: Chris, 4: Andrew (calling in because he FORGOT IT WAS HAPPENING), 5: Maxine, 6: Tim"],
         ]
 
         var halloweenIndex = 0
@@ -569,6 +574,27 @@
             document.getElementById("windowKittyDescription").innerHTML = descr
         }
 
+        function _printAllMessages() {
+            var images = [
+                aptImages, cuteCatImages, scrungleImages, bnpImages, triviaImages, anniversaryImages, artImages, dcImages, friendshipImages, halloweenImages, hillerImages,
+                miscImages, renFakeImages, tourismImages, usImages, usGoofyImages, windowKittyImages
+            ]
+
+            var imageCount = 0;
+            var text = "";
+            for (let i = 0; i < images.length; i++) {
+                var current = images[i];
+                for (let j = 0; j < current.length; j++) {
+                    var item = current[j][1].replace(/(<([^>]+)>)/ig, '');
+                    text += item;
+                    text += "\n"
+                }
+                imageCount += current.length;
+            }
+            console.log("Image count: ", imageCount);
+            console.log(text);
+        }
+
 
         window.onload = () => {
             //familyClicked(0)
@@ -591,6 +617,8 @@
             usGoofyClicked(0);
             windowKittyClicked(0);
 
+
+            //_printAllMessages();
 
         }
 
@@ -636,14 +664,24 @@
                             </i>
                         </p>
                         <p style="font-size:large; color:white">
+                            &nbsp;&nbsp;&nbsp;&nbsp;
                             Thank you for trying out this new format! I wanted to do this last year, but ran out of time (and they already went out late enough).
                             A digital Christmas card will allow me to reach more people, and also get you pictures in their full resolution!
                             Thank you for being in our lives for another year, and may there be many joy-filled years to come <3
 							<br />
+                            &nbsp;&nbsp;&nbsp;&nbsp;
+                            I am aware of (and truly apologize for) the length of this post. Feel free to consume this in chunks; there are many memories to go through, and it isn't going anywhere. So without further ado, our Christmas Card for 2026!
+                            <br />
+                            <br />
+							&nbsp;&nbsp;&nbsp;&nbsp;
 							&nbsp;&nbsp;&nbsp;&nbsp;
 								- Dane, Cat, Toby, & Oz
 
+
                         </p>
+                        <img class="image centerLarge" id="mainCardImage"
+                             alt="Loading...."
+                             src="images/christmas2026/full_card01.png" loading="lazy" />
 
                     </h1>
                     <div style="color:white">
@@ -751,26 +789,31 @@
 
                                 </div>
 
-                                <p>
 
-                                    It is SURPRISINGLY common to settle things with dance-offs at trivia nights.
-                                    This was specifically to settle who won the Halloween costume contest,
-                                    but there have been instances where people had the same score and identical tiebreaker answers.
-                                </p>
                                 <video controls muted autoplay loop loading="lazy" style=" display: grid; place-items: center; margin-left: auto; margin-right: auto; max-width: 80vw; max-height: 80vh; width: auto; height: auto;">
                                     <source src="images/christmas2026/trivia/trivia (2).mp4" />
                                 </video>
-                                <p>
-                                    <br />
+                                <div style="display: grid; place-items:center; text-align: center">
 
-                                    During sound check, the bar was still pretty empty, but the band did the entirety of Mr. Brightside as a warm-up.
-                                    Cat and I had been hanging out with the RWCC for a while but of course we had to loudly and enthusiastically sing every word.
-                                    After our raucous applause, the band sheepishly said "It was just a sound check",
-                                    to which we replied "We're only human. When Mr. Brightside comes on, you sing along."
-                                </p>
-                                <video controls muted autoplay loop loading="lazy" style=" display: grid; place-items: center; margin-left: auto; margin-right: auto; max-width: 80vw; max-height: 80vh; width: auto; height: auto;">
+                                    <i>
+                                        It is SURPRISINGLY common to settle things with dance-offs at trivia nights.
+                                        This was specifically to settle who won the Halloween costume contest,
+                                        but there was an instance where people had the same score and identical tiebreaker answers.
+                                    </i>
+                                </div>
+                                <br />
+                                <video controls muted loop loading="lazy" style=" display: grid; place-items: center; margin-left: auto; margin-right: auto; max-width: 80vw; max-height: 80vh; width: auto; height: auto;">
                                     <source src="images/christmas2026/trivia/trivia (1).mp4" />
                                 </video>
+                                <div style="display: grid; place-items:center; text-align: center">
+                                    <u style="margin-bottom:2em; margin-top: 0.5em">!! Loud video, watch volume !!</u>
+                                    <i>
+                                        During sound check, the bar was still pretty empty, but the band did the entirety of Mr. Brightside as a warm-up.
+                                        Cat and I had been hanging out with the RWCC for a while but of course we had to loudly and enthusiastically sing every word.
+                                        After our raucous applause, the band sheepishly said "It was just a sound check",
+                                        to which we replied "We're only human. When Mr. Brightside comes on, you sing along."
+                                    </i>
+                                </div>
 
 
                             </div>
@@ -878,20 +921,21 @@
                                 </ul>
 
                             </div>
-                            <div >
-                            
-                            <video id="karaoke"
-                            controls muted autoplay loop loading="lazy"
-                            style=" display: grid; place-items: center; 
-                            margin-left: auto; margin-right: auto; max-width: 80vw; max-height: 80vh; 
-                            width: auto; height: auto;">
+                            <div>
+
+                                <video id="karaoke"
+                                       controls muted loop loading="lazy"
+                                       style=" display: grid; place-items: center; margin-left: auto; margin-right: auto; max-width: 80vw; max-height: 80vh; width: auto; height: auto;">
                                     <source src="images/christmas2026/friendship/fwiendship (2).mp4" />
                                 </video>
-                            <i>
-                            Sometimes you meet cool people coming back on the last Caltrain. 
-                            Rachel (second from right) made a great karaoke night hang!! 
-                            But poor Alfred (right) did *not* know the Black Parade
-                            </i>
+                                <div style="display: grid; place-items:center; text-align: center">
+                                    <u style="margin-bottom:2em; margin-top: 0.5em">!! Loud video, watch volume !!</u>
+                                    <i>
+                                        Sometimes you meet cool people coming back on the last Caltrain.
+                                        Rachel (second from right) made a great karaoke night hang!!
+                                        But poor Alfred (right) did *not* know the Black Parade
+                                    </i>
+                                </div>
                             </div>
                         </div>
 
@@ -935,7 +979,7 @@
 
                             </div>
                             <video controls muted autoplay loop loading="lazy" style=" display: grid; place-items: center; margin-left: auto; margin-right: auto; max-width: 80vw; max-height: 80vh; width: auto; height: auto;">
-                                <source src="images/christmas2026/hiller/hiller (2).mp4" />
+                                <source src="images/christmas2026/hiller/cat_crash (2).mp4" />
                             </video>
                             <div style="display: grid; place-items:center; text-align: center">
                                 <h2><i>Cat gets her pilot license revoked</i></h2>
