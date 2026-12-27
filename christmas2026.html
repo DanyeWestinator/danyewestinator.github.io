@@ -40,16 +40,17 @@
         aptImages[12] = ["images/christmas2026/apt13.jpg", "A sago palm on our balcony with a trio of ducks in the pond in front of our apartment"]
         aptImages[13] = ["images/christmas2026/apt14.jpg", "The ducks go marching one by one...."]
 
-        var aptIndex = 0
+        var aptIndex = 0;
 
 
-        var cuteCatIndex = 0
-        var cuteCatImages = []
+        var cuteCatIndex = 0;
+        var cuteCatImages = [];
+cuteCatImages.push(["images/christmas2026/cats/cat_cute (4).jpg", "Both boys posing for the camera on the couch"])
+
         cuteCatImages.push(["images/christmas2026/cats/cat_cute01.jpg", "Sleepy Oz takes a nap on a couch"])
         cuteCatImages.push(["images/christmas2026/cats/cat_cute (3).jpg", "TOBY :)"])
 
         cuteCatImages.push(["images/christmas2026/cats/cat_cute02.jpg", "Oz *HAS* to be on both his humans"])
-        cuteCatImages.push(["images/christmas2026/cats/cat_cute (4).jpg", "Both boys posing for the camera on the couch"])
         cuteCatImages.push(["images/christmas2026/cats/cat_cute (5).jpg", "An incorrect example of vector addition, as they are not tip to tail"])
         cuteCatImages.push(["images/christmas2026/cats/cat_cute (6).jpg", "Sous chef Oz gives a side eye as I interrupt his nap"])
         cuteCatImages.push(["images/christmas2026/cats/cat_cute (7).jpg", "Oz pays the bills at his 9-5 corporate job, providing for his family"])
@@ -108,7 +109,7 @@
         var triviaIndex = 0
         var triviaImages = [
             ["images/christmas2026/trivia/trivia (2).jpg",
-                "The C3 trivia regulars posing after our second consecutive second place. We have yet to get first. Left to right: Dane, Meera, Alfred, Cat. Tragically, we lost Alfred and Meera in a recent lay-off, but we desperately hope they keep coming! We like them!!"],
+                "The C3 trivia regulars posing after our second consecutive second place. We have yet to get first. Left to right: Dane, Meera, Alfred, Cat."],
             ["images/christmas2026/trivia/trivia (1).jpg", "\"Sheep with an Afro\" - Cat Bennett. Medium: pen on paper, 2026.\n (one of our team names)"],
             ["images/christmas2026/trivia/trivia (6).jpg", "Team Damp Hands"],
 
@@ -253,6 +254,7 @@
             ["images/christmas2026/hiller/hiller (13).jpg", "A fun collection of engines on display"],
             ["images/christmas2026/hiller/hiller (14).jpg", "Me behind the yoke of a replica <a href='https://www.hiller.org/fokker-dr-1-triplane/'>Fokker DR. 1 Triplane</a>, famously used by the Red Baron"],
             ["images/christmas2026/hiller/hiller (16).jpg", "An adorable fuel cart that gave me *VERY* strong Star Wars droid vibes"],
+            ["images/christmas2026/hiller/hiller (17).jpg", "Plane painted onto a transformer, near Hiller"],
         ]
 
         var miscIndex = 0;
@@ -331,7 +333,7 @@
 
             ["images/christmas2026/us-goofy/us-goofy (2).jpg", "Me matching Teeth-Rex"],
             
-            ["images/christmas2026/us-goofy/us-goofy (4).jpg", "*Cat shaking her head next to the Palace of Fine Arts wall decor to ensure everyone knows she disapproves*"],
+            ["images/christmas2026/us-goofy/us-goofy (4).jpg", "*Cat shaking her head next to the Palace of Fine Arts wall decor to ensure everyone knows she disapproves* (It was built in 1915 - SF is not a hotbed of Nazi architecture)"],
         ]
 
         var windowKittyIndex = 0;
@@ -364,7 +366,13 @@
             ["images/christmas2026/window-kitties/window-kitty (23).jpg", ""],
             ["images/christmas2026/window-kitties/window-kitty (16).jpg", "Cryptid Oz surveys his subjects from on high"],
 
-        ]
+]
+var adelinaIndex = 0;
+var adelinaImages = [
+    ["images/christmas2026/adelina/adelina (1).jpg", "The family surrounds its newest member"],
+    ["images/christmas2026/adelina/adelina (2).jpg", "Baby Ade on her first lap of the backyard. As she has done most things so far, she did it while sleeping peacefully."],
+    ["images/christmas2026/adelina/adelina (3).jpg", "The gender reveal. It's a girl!!!"],
+]
 
 
 
@@ -574,12 +582,26 @@
             }
             image.alt = descr.replace(/(<([^>]+)>)/ig, '')
             document.getElementById("windowKittyDescription").innerHTML = descr
+}
+        function adelinaClicked(direction) {
+            adelinaIndex += direction;
+            if (adelinaIndex < 0)
+                adelinaIndex = adelinaImages.length - 1
+            var image = document.getElementById("adelinaImage");
+            var i = adelinaIndex % adelinaImages.length
+            image.src = adelinaImages[i][0]
+            var descr = `${adelinaImages[i][1]} - ${i + 1}/${adelinaImages.length}`
+            if (adelinaImages[i][1].trim() === "") {
+                descr = `${i + 1}/${adelinaImages.length}`
+            }
+            image.alt = descr.replace(/(<([^>]+)>)/ig, '')
+            document.getElementById("adelinaDescription").innerHTML = descr
         }
 
         function _printAllMessages() {
             var images = [
                 aptImages, cuteCatImages, scrungleImages, bnpImages, triviaImages, anniversaryImages, artImages, dcImages, friendshipImages, halloweenImages, hillerImages,
-                miscImages, renFakeImages, tourismImages, usImages, usGoofyImages, windowKittyImages
+                miscImages, renFakeImages, tourismImages, usImages, usGoofyImages, windowKittyImages, adelinaImages,
             ]
 
             var imageCount = 0;
@@ -618,6 +640,7 @@
             usClicked(0);
             usGoofyClicked(0);
             windowKittyClicked(0);
+            adelinaClicked(0);
 
 
             //_printAllMessages();
@@ -834,6 +857,40 @@
                                     *&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;*
                                 </p>
                             </div>
+                            <div>
+                                <h1><u>Adelina Jerilynn Carstens Martinez</u></h1>
+                                <p>
+                                    &nbsp;&nbsp;&nbsp;&nbsp;
+                                    On December 21st 2026, the Carstens family welcomed its first grandbaby!
+                                    My oldest sister Alisa and her husband Oscar welcomed their beautiful daughter into the world at 6:21 that morning, and she got to spend her first Christmas surrounded by people who could not love her more.
+                                    That is going to be one spoiled baby!!! I cannot wait to contribute to that!
+                                </p>
+                                <div>
+                                    <img class="image centerLarge" id="adelinaImage"
+                                         alt="Loading...."
+                                         src="" loading="lazy" />
+                                </div>
+                                <div style="display: grid; place-items:center">
+                                    <i id="adelinaDescription">
+                                        Loading....
+                                    </i>
+                                </div>
+                                <div style="display: grid; place-items:center; padding-top:1em">
+                                    <ul class="actions">
+                                        <li><button class="button primary" onclick="adelinaClicked(-1)">< Previous</button></li>
+                                        <li><button class="button primary" onclick="adelinaClicked(+1)">Next ></button></li>
+                                    </ul>
+
+                                </div>
+                                <p style="text-align:center">
+                                    <br />
+                                    <br />
+                                    *&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+                                    *&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;*
+                                    &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+                                    *&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;*
+                                </p>
+                            </div>
                             <!-- friendship -->
                             <div id="friendship">
                                 <h1><u>Friendship!!!</u></h1>
@@ -888,13 +945,13 @@
                             </div>
                             <!-- Trivia -->
                             <div id="Trivia">
-                                <h1><u>Trivia! </u>😎</h1>
+                                <h1><u>Trivia! </u>🧠😎</h1>
                                 <p>
                                     &nbsp;&nbsp;&nbsp;&nbsp;
                                     I wanted a fun, regular social activity with coworkers and so I googled "pub trivia near me",
                                     and found the lovely Alhambra Irish Pub in downtown Redwood City.
-                                    We've almost been going for a full year (January 24th, 2027 will offically mark one year) but have still yet to win!
-                                    But maybe next week!! Or the week after. And if not, at least we have good friends, good bevs, and occasioanlly, good dogs.
+                                    We've almost been going for a full year (January 24th, 2027 will officially mark one year) but have still yet to win!
+                                    But maybe next week!! Or the week after. And if not, at least we have good friends, good bevs, and occasionally, good dogs.
                                 </p>
                                 <div>
                                     <img class="image centerLarge" id="triviaImage"
@@ -957,11 +1014,12 @@
                             <!-- Art -->
                             <div id="Art">
                                 <h1><u>Art is neat!</u></h1>
-                                <p>&nbsp;&nbsp;&nbsp;&nbsp;
-                                I love to take pictures of neat art in the wild! 
-                                The world is full of gorgeous colors. Go look at something pretty! 
-                                Hopefully with someone you think is pretty! 
-                                (And make <i>SURE</i> you tell them that you think that!)
+                                <p>
+                                    &nbsp;&nbsp;&nbsp;&nbsp;
+                                    I love to take pictures of neat art in the wild!
+                                    The world is full of gorgeous colors. Go look at something pretty!
+                                    Hopefully with someone you think is pretty!
+                                    (And make <i>SURE</i> you tell them that you think that!)
                                 </p>
                                 <div>
                                     <img class="image centerLarge" id="artImage"
@@ -981,10 +1039,38 @@
 
                                 </div>
                             </div>
+                            <p style="text-align:center">
+                                <br />
+                                <br />
+                                *&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+                                *&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;*
+                                &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+                                *&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;*
+                            </p>
                         </div>
 
                         <!-- DC -->
                         <div id="DC">
+                            <h1><u>Washington DC</u></h1>
+                            <p><i>July, 2026</i></p>
+                            <p>
+                                &nbsp;&nbsp;&nbsp;&nbsp;
+                                One thing that makes me a "Forward Deployed" engineer as opposed to just a normal software engineer
+                                is that I am expected to talk to the customer!
+                                The main (only) way I've done that is what is called User Acceptance Testing, or UAT.
+                                In game development, I would have called it playtesting.
+                                In practice, I put the app I've been working on in front of the customer,
+                                and I'm there to answer any questions and ensure all bugs are properly triaged.
+                                I have gone to a few UATs so far, including two at Camp Pendleton for
+                                <a href="https://en.wikipedia.org/wiki/I_Marine_Expeditionary_Force">I MEF</a>
+                                (pronounced one meff).
+                                The trip where I got to play tourist the most, however, was flying to C3's Tysons Corner, VA office.
+                                I was only on that project for a month of so (a different logistics app for the Marine Corp),
+                                but UAT *<i>did</i>* end at 2PM which left *<i>just</i>* enough time to take the Metro and see the Air and Space Museum in the National Mall.
+                                And when I flew home, I had exactly thirty minutes to run around the
+                                <a href="https://en.wikipedia.org/wiki/Steven_F._Udvar-Hazy_Center">Steven F. Udvar-Hazy center</a>
+                                before I needed to catch my Uber to the airport. Next time, I am planning more slack time for museums. DC has a lotta cool ones.
+                            </p>
                             <div>
                                 <img class="image centerLarge" id="dcImage"
                                      alt="Loading...."
@@ -1002,14 +1088,23 @@
                                 </ul>
 
                             </div>
+                            <p style="text-align:center">
+                                <br />
+                                <br />
+                                *&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+                                *&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;*
+                                &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+                                *&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;*
+                            </p>
                         </div>
 
 
 
 
 
-                        <!-- halloween -->
+                        <!-- Halloween -->
                         <div id="halloween">
+                            <h1><u>Halloween, 2026</u></h1>
                             <div>
                                 <img class="image centerLarge" id="halloweenImage"
                                      alt="Loading...."
@@ -1025,10 +1120,24 @@
                                 </ul>
 
                             </div>
+                            <p style="text-align:center">
+                                <br />
+                                <br />
+                                *&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+                                *&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;*
+                                &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+                                *&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;*
+                            </p>
                         </div>
 
-                        <!-- hiller -->
+                        <!-- Hiller -->
                         <div id="hiller">
+                            <h1><u>Hiller Aviation Museum</u></h1>
+                            <p>
+                                &nbsp;&nbsp;&nbsp;&nbsp;
+                                This is a cute local air museum that I pass on my bike route to work, and we had lived her for over a year before we finally visited!
+                                But it was so cute! I love learning about aviation history and seeing neat planes, and seeing all the absolutely WACKY ideas people had to get humans airborne.
+                            </p>
                             <div>
                                 <img class="image centerLarge" id="hillerImage"
                                      alt="Loading...."
@@ -1053,32 +1162,35 @@
                                 <h2><i>Cat gets her pilot license revoked</i></h2>
                                 <i>This was a fun flight simulator rigged up to two wooden control sticks to somewhat simulate a Wright Model B. Naturally, Cat's first instinct was to crash into the Golden Gate Bridge</i>
                             </div>
+                            <p style="text-align:center">
+                                <br />
+                                <br />
+                                *&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+                                *&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;*
+                                &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+                                *&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;*
+                            </p>
                         </div>
 
-                        <!-- misc -->
-                        <div id="misc">
-                            <div>
-                                <img class="image centerLarge" id="miscImage"
-                                     alt="Loading...."
-                                     src="" loading="lazy" />
-                            </div>
-                            <i id="miscDescription" style="display: grid; place-items:center">
-                                Loading....
-                            </i>
-                            <div style="display: grid; place-items:center; padding-top:1em">
-                                <ul class="actions">
-                                    <li><button class="button primary" onclick="miscClicked(-1)">< Previous</button></li>
-                                    <li><button class="button primary" onclick="miscClicked(+1)">Next ></button></li>
-                                </ul>
 
-                            </div>
-                        </div>
 
                         <!-- renFake -->
                         <div id="renFake">
+                            <h1><u>"Ren-Faire"</u></h1>
+                            <p>
+                                &nbsp;&nbsp;&nbsp;&nbsp;
+                                This was not something I had ever considered with the SoCal RenFaire, but the NorCal one
+                                <i><b>SELLS OUT!</b></i>
+                                Cat and I got fully dressed and ready and fantasy, and then discovered that that day was totally sold out!
+                                So rather than waste how cute we looked, we wandered around our apartment complex with a tripod and made the most of the day.
+                                And while we may not have gotten a turkey leg or seen a joust or gotten mead from a busty barmaid, we DID get a lot more pictures than we ever would have at an actual Faire
+                                (over 500 before I trimmed down / selected the best!)
+                            </p>
                             <video muted autoplay loop loading="lazy" style=" display: grid; place-items: center; margin-left: auto; margin-right: auto; max-width: 80vw; max-height: 80vh; width: auto; height: auto;">
                                 <source src="images/christmas2026/ren-fake/ren-fake (1).mp4" />
                             </video>
+                            <p></p>
+                            
                             <div>
                                 <img class="image centerLarge" id="renFakeImage"
                                      alt="Loading...."
@@ -1094,12 +1206,24 @@
                                 </ul>
 
                             </div>
-
+                            <p style="text-align:center">
+                                <br />
+                                <br />
+                                *&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+                                *&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;*
+                                &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+                                *&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;*
+                            </p>
                         </div>
 
                         <!-- tourism -->
                         <div id="tourism">
-
+                            <h1><u>Playing Tourist!!!</u></h1>
+                            <p>
+                                &nbsp;&nbsp;&nbsp;&nbsp;
+                                San Francisco is SUCH a fun city to play tourist in. We really love to just wander and discover cool things
+                                (and it'll definitely be MANY years, if ever, that we run out of things to find!)
+                            </p>
                             <div>
                                 <img class="image centerLarge" id="tourismImage"
                                      alt="Loading...."
@@ -1124,10 +1248,19 @@
                                 <h2><i>Crashing waves at Sutro Baths</i></h2>
 
                             </div>
+                            <p style="text-align:center">
+                                <br />
+                                <br />
+                                *&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+                                *&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;*
+                                &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+                                *&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;*
+                            </p>
                         </div>
 
                         <!-- us -->
                         <div id="us">
+                            <h1><u>The love of my life!</u> ❤️❤️❤️</h1>
                             <div>
                                 <img class="image centerLarge" id="usImage"
                                      alt="Loading...."
@@ -1149,6 +1282,7 @@
 
                         <!-- usGoofy -->
                         <div id="usGoofy">
+                            <h2>I love goofing off with you <3</h2>
                             <div>
                                 <img class="image centerLarge" id="usGoofyImage"
                                      alt="Loading...."
@@ -1166,10 +1300,24 @@
                                 </ul>
 
                             </div>
+                            <p style="text-align:center">
+                                <br />
+                                <br />
+                                *&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+                                *&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;*
+                                &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+                                *&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;*
+                            </p>
                         </div>
 
                         <!-- Boats and Planes -->
                         <div id="BoatsAndPlanes">
+                            <h1><u>Boats & Planes</u></h1>
+                            <p>
+                                &nbsp;&nbsp;&nbsp;&nbsp;
+                                My office is right next to Redwood Creek, which at that point (especially at high tide) is wide enough to accommodate ocean-going vessels.
+                                I love poking my head up from my laptop and seeing a large cargo ship sailing past, maneuvered by her escort vessels out to the Bay and beyond.
+                                I'll also obviously select the window seat when flying, if given the choice.
                             <div>
                                 <img class="image centerLarge" id="bnpImage"
                                      alt="Loading...."
@@ -1188,9 +1336,37 @@
 
                             </div>
                         </div>
+                        <!-- misc -->
+                        <div id="misc">
+                            <h1><u>Misc.</u></h1>
+                            <div>
+                                <img class="image centerLarge" id="miscImage"
+                                     alt="Loading...."
+                                     src="" loading="lazy" />
+                            </div>
+                            <i id="miscDescription" style="display: grid; place-items:center">
+                                Loading....
+                            </i>
+                            <div style="display: grid; place-items:center; padding-top:1em">
+                                <ul class="actions">
+                                    <li><button class="button primary" onclick="miscClicked(-1)">< Previous</button></li>
+                                    <li><button class="button primary" onclick="miscClicked(+1)">Next ></button></li>
+                                </ul>
 
+                            </div>
+                            <p style="text-align:center">
+                                <br />
+                                <br />
+                                *&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+                                *&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;*
+                                &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+                                *&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;*
+                            </p>
+                        </div>
                         <!-- windowKitty -->
                         <div id="windowKitty">
+                            <p>And last but CERTAINLY not least....</p>
+                            <h1><u>Window kitties!!!</u></h1>
                             <div>
                                 <img class="image centerLarge" id="windowKittyImage"
                                      alt="Loading...."
