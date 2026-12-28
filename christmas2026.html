@@ -365,14 +365,22 @@ cuteCatImages.push(["images/christmas2026/cats/cat_cute (4).jpg", "Both boys pos
             ["images/christmas2026/window-kitties/window-kitty (19).jpg", ""],
             ["images/christmas2026/window-kitties/window-kitty (23).jpg", ""],
             ["images/christmas2026/window-kitties/window-kitty (16).jpg", "Cryptid Oz surveys his subjects from on high"],
+        ];
+        var adelinaIndex = 0;
+        var adelinaImages = [
+            ["images/christmas2026/adelina/adelina (1).jpg", "The family surrounds its newest member"],
+            ["images/christmas2026/adelina/adelina (2).jpg", "Baby Ade on her first lap of the backyard. As she has done most things so far, she did it while sleeping peacefully."],
+            ["images/christmas2026/adelina/adelina (3).jpg", "The gender reveal. It's a girl!!!"],
+        ];
+        var wifeArtIndex = 0;
+        var wifeArtImages = [
+            ["images/christmas2026/wifeArt/wifeArt (3).jpg", "<a href='https://www.instagram.com/p/DTRDSoWEhp4/'>Kirik</a>, Tiefling Way of the Open Hand Monk"],
 
-]
-var adelinaIndex = 0;
-var adelinaImages = [
-    ["images/christmas2026/adelina/adelina (1).jpg", "The family surrounds its newest member"],
-    ["images/christmas2026/adelina/adelina (2).jpg", "Baby Ade on her first lap of the backyard. As she has done most things so far, she did it while sleeping peacefully."],
-    ["images/christmas2026/adelina/adelina (3).jpg", "The gender reveal. It's a girl!!!"],
-]
+            ["images/christmas2026/wifeArt/wifeArt (1).jpg", "Adorable moth, celebrating 500 followers on <a href='https://www.instagram.com/p/DUjKi6yEutC/?img_index=2'>Instagram</a>"],
+            ["images/christmas2026/wifeArt/wifeArt (2).jpg", "<a href='https://www.instagram.com/p/DToIitAkt2R/?img_index=1'>A birthday commission</a> of our D&D party"],
+            ["images/christmas2026/wifeArt/wifeArt (4).jpg", "<a href='https://www.instagram.com/p/DcR23Ouj1TQ/?img_index=1'>Scylla Eldoris</a>, a Way of the Drunken Master Monk water genasi"],
+            ["images/christmas2026/wifeArt/wifeArt (5).jpg", "<a href='https://en.wikipedia.org/wiki/Death%27s-head_hawkmoth'>Death's head hawkmoth</a>, Cat's submission for the <a href='https://www.instagram.com/p/DZWJ14-Gsqc/?img_index=1'>Moths vs Butterfly's art collab</a>"],
+        ]
 
 
 
@@ -598,10 +606,25 @@ var adelinaImages = [
             document.getElementById("adelinaDescription").innerHTML = descr
         }
 
+        function wifeArtClicked(direction) {
+            wifeArtIndex += direction;
+            if (wifeArtIndex < 0)
+                wifeArtIndex = wifeArtImages.length - 1
+            var image = document.getElementById("wifeArtImage");
+            var i = wifeArtIndex % wifeArtImages.length
+            image.src = wifeArtImages[i][0]
+            var descr = `${wifeArtImages[i][1]} - ${i + 1}/${wifeArtImages.length}`
+            if (wifeArtImages[i][1].trim() === "") {
+                descr = `${i + 1}/${wifeArtImages.length}`
+            }
+            image.alt = descr.replace(/(<([^>]+)>)/ig, '')
+            document.getElementById("wifeArtDescription").innerHTML = descr
+        }
+
         function _printAllMessages() {
             var images = [
                 aptImages, cuteCatImages, scrungleImages, bnpImages, triviaImages, anniversaryImages, artImages, dcImages, friendshipImages, halloweenImages, hillerImages,
-                miscImages, renFakeImages, tourismImages, usImages, usGoofyImages, windowKittyImages, adelinaImages,
+                miscImages, renFakeImages, tourismImages, usImages, usGoofyImages, windowKittyImages, adelinaImages, wifeArtImages
             ]
 
             var imageCount = 0;
@@ -621,7 +644,6 @@ var adelinaImages = [
 
 
         window.onload = () => {
-            //familyClicked(0)
             aptClicked(0);
             cuteCatClicked(0);
             scrungleClicked(0);
@@ -641,6 +663,7 @@ var adelinaImages = [
             usGoofyClicked(0);
             windowKittyClicked(0);
             adelinaClicked(0);
+            wifeArtClicked(0);
 
 
             //_printAllMessages();
@@ -857,6 +880,7 @@ var adelinaImages = [
                                     *&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;*
                                 </p>
                             </div>
+                            <!-- Adelina -->
                             <div>
                                 <h1><u>Adelina Jerilynn Carstens Martinez</u></h1>
                                 <p>
@@ -890,6 +914,44 @@ var adelinaImages = [
                                     &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
                                     *&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;*
                                 </p>
+                            </div>
+
+                            <!-- Wife Art!! -->
+                            <div id="wifeArt">
+                                <h1><u>Cat Art!!!</u></h1>
+                                <p>Cat has continued her <i><b>TRULY AMAZING AND INCREDIBLE</b></i> digital art career, doing 
+                                        <a href="https://unbeatable-shop.fourthwall.com/products/i-choose-you-pride-2026-xl-desk-mat">commissions</a>, 
+                                        <a href="https://www.instagram.com/p/DZrDrlUlNDc/?img_index=4">art collabs</a>, and personal projects. 
+                                I could not be more proud of her, and the work she's done <3
+                                    
+                                </p>
+                                <p>I can't <i>wait</i> to see what you do next, honey</p>
+                                <div>
+                                    <img class="image centerLarge" id="wifeArtImage"
+                                         alt="Loading...."
+                                         src="" loading="lazy" />
+                                </div>
+                                <div style="display: grid; place-items:center">
+                                    <i id="wifeArtDescription">
+                                        Loading....
+                                    </i>
+                                </div>
+                                <div style="display: grid; place-items:center; padding-top:1em">
+                                    <ul class="actions">
+                                        <li><button class="button primary" onclick="wifeArtClicked(-1)">< Previous</button></li>
+                                        <li><button class="button primary" onclick="wifeArtClicked(+1)">Next ></button></li>
+                                    </ul>
+
+                                </div>
+                                <p style="text-align:center">
+                                    <br />
+                                    <br />
+                                    *&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+                                    *&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;*
+                                    &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+                                    *&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;*
+                                </p>
+
                             </div>
                             <!-- friendship -->
                             <div id="friendship">
